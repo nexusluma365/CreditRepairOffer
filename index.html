@@ -8,15 +8,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-P6S4JJ5N');</script>
 <!-- End Google Tag Manager -->
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT1QDXLHKK"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-ZT1QDXLHKK');
-</script>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
 <meta http-equiv="Pragma" content="no-cache">
@@ -6727,16 +6718,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function trackEvent(eventName, payload = {}) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: eventName, ...payload });
-    if (typeof gtag === 'function') gtag('event', eventName, payload);
     sendSheetEvent(eventName, payload);
     // Event placeholders: lead_submit, checkout_open, order_bump_checked,
     // purchase_letters, upsell_view, upsell_accept, upsell_decline, download_view.
   }
 
+  // Sends events to Google Tag Manager via the dataLayer. Ecommerce events
+  // (payloads with items) use the GA4 ecommerce format GTM expects.
   function gtagEvent(eventName, payload = {}) {
     try {
-      if (typeof window.gtag !== 'function') return;
-      window.gtag('event', eventName, payload);
+      window.dataLayer = window.dataLayer || [];
+      if (Array.isArray(payload.items)) {
+        window.dataLayer.push({ ecommerce: null });
+        window.dataLayer.push({ event: eventName, ecommerce: payload });
+      } else {
+        window.dataLayer.push({ event: eventName, ...payload });
+      }
     } catch (error) {
       if (window.location.hostname === 'localhost') {
         console.warn('Google tracking failed:', error);
@@ -6783,7 +6780,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function trackPurchase({ transactionId, product = currentCheckoutProduct() }) {
     if (!transactionId) return;
-    if (typeof window.gtag !== 'function') return;
     if (trackedPurchaseIds.has(transactionId)) return;
     const storageKey = `google_purchase_tracked_${transactionId}`;
 
