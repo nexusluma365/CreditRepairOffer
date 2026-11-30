@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!--
+  ARTICLE TEMPLATE — not published (files starting with "_" are skipped by scripts/build.js).
+
+  To publish a new guide:
+    1. Copy this file to guides/<your-slug>/index.html   (slug = short-lowercase-words, e.g. dispute-duplicate-collection)
+    2. Replace every {{PLACEHOLDER}} (search for "{{").
+    3. Keep the FAQ HTML and the FAQ JSON-LD in sync (same questions, same answers).
+    4. Add a card for it in guides/index.html.
+    5. Add its URL to sitemap.xml.
+    6. Run `npm run build` and check that dist/guides/<your-slug>/index.html exists.
+
+  Compliance checklist (credit content is regulated — see CROA and FTC rules):
+    - Never promise deletions, score increases, approvals or timelines.
+    - Say plainly that accurate negative information can't be disputed away.
+    - Link official sources (CFPB, FTC, the FCRA text) for any legal claim.
+    - Readers can dispute for free on their own; never imply they need to buy anything to do it.
+-->
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P6S4JJ5N');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE — 50–60 characters, starts with the search query}} | Smart Credit Method</title>
+<meta name="description" content="{{150–160 character summary that answers the query and invites the click}}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://smartcreditmethod.com/guides/{{SLUG}}/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="https://smartcreditmethod.com/guides/{{SLUG}}/">
+<meta property="og:image" content="https://smartcreditmethod.com/product-mockup-hero.webp">
+<meta property="og:site_name" content="Smart Credit Method">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<meta name="theme-color" content="#061326">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guides.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "{{TITLE}}",
+      "description": "{{DESCRIPTION}}",
+      "datePublished": "{{YYYY-MM-DD}}",
+      "dateModified": "{{YYYY-MM-DD}}",
+      "author": { "@type": "Organization", "name": "Smart Credit Method Editorial Team", "url": "https://smartcreditmethod.com/guides/" },
+      "publisher": { "@type": "Organization", "name": "Smart Credit Method", "url": "https://smartcreditmethod.com/" },
+      "mainEntityOfPage": "https://smartcreditmethod.com/guides/{{SLUG}}/",
+      "image": "https://smartcreditmethod.com/product-mockup-hero.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartcreditmethod.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://smartcreditmethod.com/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "{{SHORT TITLE}}" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "{{QUESTION 1}}", "acceptedAnswer": { "@type": "Answer", "text": "{{ANSWER 1}}" } },
+        { "@type": "Question", "name": "{{QUESTION 2}}", "acceptedAnswer": { "@type": "Answer", "text": "{{ANSWER 2}}" } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-guide="{{SLUG}}">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P6S4JJ5N"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="g-header">
+  <div class="g-wrap g-wrap-wide g-header-inner">
+    <a class="g-brand" href="/">Smart Credit <span>Method</span></a>
+    <nav class="g-nav" aria-label="Main">
+      <a class="g-nav-guides" href="/guides/credit-dispute-letter-shortcut/" data-cta="nav-shortcut">Want the Shortcut?</a>
+      <a class="g-nav-cta" href="/" data-cta="header">Get the Playbook</a>
+    </nav>
+  </div>
+</header>
+
+<section class="g-hero">
+  <div class="g-wrap">
+    <p class="g-crumbs"><a href="/">Home</a> › <a href="/guides/">Guides</a> › {{SHORT TITLE}}</p>
+    <h1>{{H1 — the question or task, in the reader's words}}</h1>
+    <p class="g-dek">{{One-sentence promise of what the reader will be able to do after reading.}}</p>
+    <p class="g-meta">By <strong>Smart Credit Method Editorial Team</strong> · Updated <time datetime="{{YYYY-MM-DD}}">{{Month D, YYYY}}</time> · {{N}} min read</p>
+  </div>
+</section>
+
+<main class="g-article">
+  <article class="g-wrap">
+
+    <div class="g-answer">
+      <span class="g-answer-label">Quick answer</span>
+      <p>{{2–3 sentences that directly answer the search query. Google often pulls this into results.}}</p>
+    </div>
+
+    <nav class="g-toc" aria-label="On this page">
+      <strong>On this page</strong>
+      <ol>
+        <li><a href="#section-1">{{Section 1}}</a></li>
+        <li><a href="#steps">Step-by-step</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="section-1">{{Section 1 heading}}</h2>
+    <p>{{Body}}</p>
+
+    <h2 id="steps">{{Step-by-step heading}}</h2>
+    <h3>Step 1: {{Gather documents}}</h3>
+    <ul class="g-checklist">
+      <li>{{Item}}</li>
+    </ul>
+
+    <div class="g-warn">
+      <p><strong>Important:</strong> You can only dispute information that is inaccurate, incomplete or can't be verified. Accurate negative information can legally stay on your report for up to seven years (most bankruptcies up to ten).</p>
+    </div>
+
+    <!-- Mid-article CTA: soft, relevant to what the reader just learned -->
+    <aside class="g-cta">
+      <h2>{{Soft headline tied to this guide's problem}}</h2>
+      <p>{{One sentence: what in the Playbook helps with exactly this situation.}}</p>
+      <a class="g-cta-btn" href="/" data-cta="mid-article">See The Essential Credit Playbook</a>
+      <p class="g-cta-fine">One-time $97 · Educational, self-guided · No guaranteed results. You can always dispute for free on your own.</p>
+    </aside>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <div class="g-faq">
+      <details>
+        <summary>{{QUESTION 1}}</summary>
+        <div><p>{{ANSWER 1}}</p></div>
+      </details>
+      <details>
+        <summary>{{QUESTION 2}}</summary>
+        <div><p>{{ANSWER 2}}</p></div>
+      </details>
+    </div>
+
+    <h2>Sources</h2>
+    <ul class="g-sources">
+      <li><a href="https://www.consumerfinance.gov/" rel="noopener">{{Official source title}}</a></li>
+    </ul>
+
+    <!-- End-of-article CTA -->
+    <aside class="g-cta">
+      <h2>Want every letter and the tracking sheet in one place?</h2>
+      <p>The Essential Credit Playbook includes 20 dispute letter templates and a step-by-step tracking system, so you know what to send, when, and what to do next.</p>
+      <a class="g-cta-btn" href="/" data-cta="end-article">Get The Essential Credit Playbook</a>
+      <p class="g-cta-fine">One-time $97 · Educational, self-guided · No guaranteed results. You can always dispute for free on your own.</p>
+    </aside>
+
+    <div class="g-author">
+      <div class="g-author-badge" aria-hidden="true">SCM</div>
+      <div>
+        <p><strong>Smart Credit Method Editorial Team</strong></p>
+        <p>{{AUTHOR BIO — replace with a real person's name and relevant experience when possible; Google weighs real expertise heavily for credit topics.}} This guide is educational and is not legal or financial advice.</p>
+      </div>
+    </div>
+
+  </article>
+</main>
+
+<footer class="g-footer">
+  <div class="g-wrap">
+    <div class="g-footer-links">
+      <a href="/">Home</a>
+      <a href="/guides/">Free Guides</a>
+    </div>
+    <p><strong>Educational Disclaimer:</strong> Smart Credit Method and The Essential Credit Playbook are educational, self-guided resources. We are not a credit repair organization and do not perform credit repair services on your behalf. You have the right to dispute inaccurate information on your credit report directly with the credit bureaus at no cost. We do not guarantee deletions, score increases, approvals or specific outcomes, and accurate negative information cannot be removed. Nothing on this page is legal or financial advice.</p>
+    <p>Not affiliated with Equifax, Experian or TransUnion.</p>
+  </div>
+</footer>
+
+<script src="/guides/guides.js" defer></script>
+</body>
+</html>

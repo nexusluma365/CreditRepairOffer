@@ -19,8 +19,36 @@ const publicFiles = [
   '20 credit dispute letters (1).png',
   'credit-template-preview.webp',
   'credit-template-preview-transparent.webp',
-  'product-mockup-hero.webp'
+  'product-mockup-hero.webp',
+  'nexus-credit-dispute-letter-shortcut.webp',
+  'robots.txt',
+  'sitemap.xml'
 ];
+
+// Folders copied whole. Files or folders starting with "_" (templates, drafts)
+// and Markdown notes are skipped so they never go live.
+const publicDirs = ['guides'];
+
+function shouldPublish(name) {
+  return !name.startsWith('_') && !name.startsWith('.') && !name.endsWith('.md');
+}
+
+function copyDir(sourceDir, targetDir) {
+  let count = 0;
+  fs.mkdirSync(targetDir, { recursive: true });
+  for (const entry of fs.readdirSync(sourceDir, { withFileTypes: true })) {
+    if (!shouldPublish(entry.name)) continue;
+    const source = path.join(sourceDir, entry.name);
+    const target = path.join(targetDir, entry.name);
+    if (entry.isDirectory()) {
+      count += copyDir(source, target);
+    } else {
+      fs.copyFileSync(source, target);
+      count += 1;
+    }
+  }
+  return count;
+}
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
@@ -34,4 +62,13 @@ for (const file of publicFiles) {
   fs.copyFileSync(source, path.join(dist, file));
 }
 
-console.log(`Built ${publicFiles.length} public files into dist/`);
+let dirFileCount = 0;
+for (const dir of publicDirs) {
+  const source = path.join(root, dir);
+  if (!fs.existsSync(source)) {
+    throw new Error(`Missing public folder: ${dir}`);
+  }
+  dirFileCount += copyDir(source, path.join(dist, dir));
+}
+
+console.log(`Built ${publicFiles.length + dirFileCount} public files into dist/`);
