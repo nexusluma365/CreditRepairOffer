@@ -5895,7 +5895,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <p class="sp-hero-price">One-Time Payment: <strong>$97</strong></p>
           <button class="sp-btn sp-btn-lg" type="button" onclick="goCheckoutWithPlaybook()">GET INSTANT ACCESS — $97 <span aria-hidden="true">»</span></button>
-          <p class="sp-hero-note"><i class="fa-solid fa-lock"></i> Secure ClickBank checkout · One-time payment · No subscription</p>
+          <p class="sp-hero-note"><i class="fa-solid fa-lock"></i> Secure Digistore24 checkout · One-time payment · No subscription</p>
         </div>
       </div>
       <div class="lt-scroll-cue" id="lt-scroll-cue" aria-hidden="true"></div>
@@ -6269,7 +6269,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="sp-trust-row">
           <div class="sp-trust"><i class="fa-solid fa-receipt"></i><span>Transparent one-time price</span></div>
-          <div class="sp-trust"><i class="fa-solid fa-lock"></i><span>Secure ClickBank payment</span></div>
+          <div class="sp-trust"><i class="fa-solid fa-lock"></i><span>Secure Digistore24 payment</span></div>
           <div class="sp-trust"><i class="fa-solid fa-bolt"></i><span>Immediate digital delivery</span></div>
           <div class="sp-trust"><i class="fa-solid fa-box-open"></i><span>Clear product contents</span></div>
         </div>
@@ -6559,8 +6559,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // webhook verification, fulfillment, and protected download links belong server-side.
   let STRIPE_PUBLISHABLE_KEY = '';
   const PRODUCT_ITEM_ID = 'essential-credit-playbook';
-  // Affiliate version only: every buy button goes to this ClickBank order page.
-  const CLICKBANK_CHECKOUT_URL = 'https://nexluma.pay.clickbank.net/?cbitems=Creditplaybook97';
+  // Affiliate version only: every buy button goes to this Digistore24 order page.
+  const AFFILIATE_CHECKOUT_URL = 'https://www.checkout-ds24.com/product/785559';
   const checkoutProducts = {
     // Legacy: the letters-only product is no longer sold. Kept (without a price) only so
     // buyers who purchased it before can still see and re-download their file.
@@ -6822,7 +6822,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   function showPage(step) {
-    // Affiliate sales go through ClickBank, so the old Stripe checkout (step 2) never opens,
+    // Affiliate sales go through Digistore24, so the old Stripe checkout (step 2) never opens,
     // even with ?preview_step=2. Show the sales page instead.
     if (step === 2) {
       step = 3;
@@ -6912,7 +6912,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       currency: 'usd'
     });
     trackBeginCheckout(checkoutProducts.playbook);
-    window.location.assign(CLICKBANK_CHECKOUT_URL);
+    window.location.assign(AFFILIATE_CHECKOUT_URL);
   }
 
   function declineUpsell() {
