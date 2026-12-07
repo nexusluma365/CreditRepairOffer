@@ -27,7 +27,7 @@ const publicFiles = [
 
 // Folders copied whole. Files or folders starting with "_" (templates, drafts)
 // and Markdown notes are skipped so they never go live.
-const publicDirs = ['guides', 'affiliate-offer-pmpq4kvnvp'];
+const publicDirs = ['guides', 'affiliate-offer-pmpq4kvnvp', 'affiliate-cb-nkjh9ugiwt'];
 
 function shouldPublish(name) {
   return !name.startsWith('_') && !name.startsWith('.') && !name.endsWith('.md');

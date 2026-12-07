@@ -1,0 +1,381 @@
+/* Smart Credit Method — Guides
+   Shared styles for /guides/ pages. Matches the homepage navy + gold palette. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --navy:      #061326;
+  --navy-2:    #0B1E38;
+  --navy-3:    #102743;
+  --gold:      #D9A441;
+  --gold-hi:   #F2C66D;
+  --gold-dk:   #A97721;
+  --ink:       #101827;
+  --ink-soft:  #475569;
+  --line:      #E2E8F0;
+  --paper:     #FFFFFF;
+  --paper-2:   #F5F7FA;
+  --blue:      #2563EB;
+  --blue-dk:   #1D4ED8;
+  --font-h:    'Oswald', Impact, 'Arial Narrow', sans-serif;
+  --font-b:    'Open Sans', Arial, sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--font-b);
+  font-size: 17px;
+  line-height: 1.7;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--blue); }
+a:hover { color: var(--blue-dk); }
+
+.g-wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px; }
+.g-wrap-wide { max-width: 1080px; }
+
+/* ── Header ── */
+.g-header { background: var(--navy); border-bottom: 1px solid rgba(242, 198, 109, .22); }
+.g-header-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 64px;
+}
+.g-brand {
+  font-family: var(--font-h); font-weight: 600; font-size: 20px; letter-spacing: .02em;
+  color: #fff; text-decoration: none; text-transform: uppercase;
+}
+.g-brand span { color: var(--gold-hi); }
+.g-nav { display: flex; align-items: center; gap: 18px; }
+.g-nav a { color: #CBD5E1; text-decoration: none; font-size: 14px; font-weight: 600; }
+.g-nav a:hover { color: #fff; }
+.g-nav .g-nav-cta {
+  background: var(--gold); color: var(--navy); padding: 8px 14px; border-radius: 6px;
+}
+.g-nav .g-nav-cta:hover { background: var(--gold-hi); color: var(--navy); }
+@media (max-width: 520px) {
+  .g-nav .g-nav-guides { display: none; }
+  .g-brand { font-size: 17px; }
+}
+@media (max-width: 359px) {
+  .g-header-inner { gap: 8px; }
+  .g-brand { font-size: 15px; white-space: nowrap; }
+  .g-nav .g-nav-cta { font-size: 13px; padding: 9px 10px; white-space: nowrap; }
+}
+
+/* ── Hero ── */
+.g-hero { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 44px 0 40px; }
+.g-crumbs { font-size: 13px; color: #94A3B8; margin: 0 0 14px; }
+.g-crumbs a { color: #CBD5E1; text-decoration: none; }
+.g-crumbs a:hover { text-decoration: underline; }
+.g-hero h1 {
+  font-family: var(--font-h); font-weight: 600; line-height: 1.15;
+  font-size: clamp(30px, 5vw, 44px); margin: 0 0 14px; letter-spacing: .005em;
+}
+.g-hero .g-dek { font-size: 18px; color: #CBD5E1; margin: 0; max-width: 640px; }
+.g-meta { margin: 18px 0 0; font-size: 13.5px; color: #94A3B8; }
+.g-meta strong { color: var(--gold-hi); font-weight: 600; }
+
+/* ── Article body ── */
+.g-article { background: var(--paper); padding: 40px 0 8px; }
+.g-article h2 {
+  font-family: var(--font-h); font-weight: 600; font-size: 28px; line-height: 1.25;
+  margin: 44px 0 12px; color: var(--navy);
+}
+.g-article h3 { font-size: 19px; line-height: 1.4; margin: 28px 0 8px; color: var(--navy); }
+.g-article p, .g-article ul, .g-article ol { margin: 0 0 18px; }
+.g-article ul, .g-article ol { padding-left: 24px; }
+.g-article li { margin: 0 0 8px; }
+.g-article table { width: 100%; border-collapse: collapse; margin: 0 0 22px; font-size: 15px; }
+.g-article th, .g-article td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+.g-article th { background: var(--paper-2); }
+.g-table-scroll { overflow-x: auto; margin: 0 0 22px; }
+.g-table-scroll table { margin: 0; min-width: 520px; }
+
+/* Quick answer box (written to answer the search query in 2–3 sentences) */
+.g-answer {
+  background: #FFF8EA; border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0;
+  padding: 18px 20px; margin: 0 0 28px;
+}
+.g-answer-label {
+  display: block; font-family: var(--font-h); text-transform: uppercase; letter-spacing: .06em;
+  font-size: 13px; color: var(--gold-dk); margin-bottom: 6px;
+}
+.g-answer p:last-child { margin: 0; }
+
+/* Table of contents */
+.g-toc { background: var(--paper-2); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; margin: 0 0 8px; }
+.g-toc strong { display: block; margin-bottom: 6px; font-size: 15px; }
+.g-toc ol { margin: 0; font-size: 15px; }
+.g-toc li { margin: 0 0 4px; }
+
+/* Callouts */
+.g-note, .g-warn {
+  border-radius: 8px; padding: 16px 18px; margin: 0 0 22px; font-size: 15.5px;
+}
+.g-note { background: #EFF6FF; border: 1px solid #BFDBFE; }
+.g-warn { background: #FEF2F2; border: 1px solid #FECACA; }
+.g-note p:last-child, .g-warn p:last-child { margin: 0; }
+
+/* Checklist */
+.g-checklist { list-style: none; padding-left: 0 !important; }
+.g-checklist li { position: relative; padding-left: 30px; }
+.g-checklist li::before {
+  content: ""; position: absolute; left: 0; top: 6px; width: 18px; height: 18px;
+  border: 2px solid var(--gold); border-radius: 4px;
+}
+
+/* ── CTA ── */
+.g-cta {
+  background: var(--navy); color: #fff; border-radius: 12px; padding: 28px 24px;
+  margin: 40px 0; text-align: center;
+}
+.g-cta h2 { color: #fff !important; margin: 0 0 10px !important; font-size: 26px !important; }
+.g-cta p { color: #CBD5E1; margin: 0 auto 18px; max-width: 540px; }
+.g-cta-btn {
+  display: inline-block; background: var(--gold); color: var(--navy) !important;
+  font-family: var(--font-h); font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+  font-size: 17px; text-decoration: none; padding: 14px 26px; border-radius: 8px;
+}
+.g-cta-btn:hover { background: var(--gold-hi); }
+.g-cta-fine { font-size: 12.5px !important; color: #94A3B8 !important; margin: 14px auto 0 !important; }
+
+/* ── FAQ ── */
+.g-faq details { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 10px; background: #fff; }
+.g-faq summary {
+  cursor: pointer; list-style: none; padding: 14px 44px 14px 18px; font-weight: 700;
+  position: relative; color: var(--navy);
+}
+.g-faq summary::-webkit-details-marker { display: none; }
+.g-faq summary::after {
+  content: "+"; position: absolute; right: 18px; top: 10px; font-size: 22px; color: var(--gold-dk);
+}
+.g-faq details[open] summary::after { content: "–"; }
+.g-faq details > div { padding: 0 18px 4px; }
+
+/* Sources */
+.g-sources { font-size: 14.5px; }
+.g-sources li { margin-bottom: 6px; }
+
+/* Author box */
+.g-author {
+  display: flex; gap: 16px; align-items: flex-start; border-top: 1px solid var(--line);
+  padding: 24px 0 36px; margin-top: 36px; font-size: 15px; color: var(--ink-soft);
+}
+.g-author-badge {
+  flex: 0 0 52px; height: 52px; border-radius: 50%; background: var(--navy); color: var(--gold-hi);
+  display: flex; align-items: center; justify-content: center; font-family: var(--font-h); font-size: 20px;
+}
+.g-author strong { color: var(--ink); }
+.g-author p { margin: 0 0 6px; }
+
+/* ── Guides index ── */
+.g-hero-center { text-align: center; }
+.g-hero-center .g-dek { margin: 0 auto; }
+.g-hero-btn { margin-top: 24px; }
+.g-hero-fine { margin: 12px 0 0; font-size: 13px; color: #94A3B8; }
+
+/* Larger hero (guides home only) */
+.g-hero-lg { padding: 68px 0 72px; position: relative; }
+/* Mockup sits in the empty space left of the centered text. It's out of the
+   layout, so it never moves the text, and hidden where there isn't room. */
+.g-hero-mockup {
+  position: absolute; top: 50%; right: calc(50% + 345px); transform: translateY(-50%);
+  width: min(540px, calc(50% - 369px)); height: auto; pointer-events: none;
+  filter: drop-shadow(0 10px 28px rgba(59, 130, 246, .3));
+}
+@media (max-width: 1199px) { .g-hero-mockup { display: none; } }
+.g-hero-lg .g-crumbs { margin-bottom: 20px; }
+.g-hero-lg h1 { font-size: clamp(36px, 5.6vw, 56px); margin-bottom: 20px; text-wrap: balance; }
+.g-hero-lg .g-dek { font-size: clamp(18px, 2vw, 21px); line-height: 1.65; max-width: 740px; text-wrap: balance; }
+.g-hero-lg .g-hero-btn { font-size: 19px; padding: 17px 32px; margin-top: 32px; }
+.g-hero-lg .g-hero-fine { font-size: 14px; margin-top: 16px; text-wrap: balance; }
+@media (max-width: 520px) {
+  .g-hero-lg { padding: 44px 0 48px; }
+  .g-hero-lg .g-hero-btn { padding: 17px 24px; }
+}
+.g-list { padding: 40px 0 56px; }
+.g-grid { display: grid; grid-template-columns: 1fr; gap: 18px; max-width: 860px; margin: 0 auto; }
+.g-card {
+  display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line);
+  border-radius: 10px; padding: 26px 30px; text-decoration: none; color: var(--ink);
+  transition: border-color .15s, box-shadow .15s;
+}
+.g-card:hover { border-color: var(--gold); box-shadow: 0 6px 18px rgba(6, 19, 38, .08); color: var(--ink); }
+.g-card-tag {
+  font-family: var(--font-h); text-transform: uppercase; letter-spacing: .06em; font-size: 12px;
+  color: var(--gold-dk); margin-bottom: 8px;
+}
+.g-card h2 { font-family: var(--font-h); font-weight: 600; font-size: 24px; line-height: 1.3; margin: 0 0 8px; color: var(--navy); }
+.g-card p { font-size: 15px; color: var(--ink-soft); margin: 0 0 14px; flex: 1; }
+.g-card-more { font-weight: 700; font-size: 14px; color: var(--blue); }
+.g-empty { color: var(--ink-soft); }
+
+/* ── Envelope row (guides home) ──
+   Adapted from Uiverse.io by Yaya12085, with the animation reversed:
+   open with the letter out by default, closed with the letter in on hover. */
+.g-mail-row {
+  --w: 110px; --h: calc(var(--w) * 7 / 11);
+  list-style: none; padding: 0; margin: 8px 0 56px;
+  display: flex; justify-content: center; gap: 72px;
+}
+/* The list item is the hover area. It stays still, so the animation can't flicker. */
+.g-mail { width: var(--w); padding-top: calc(var(--h) * 9 / 7); }
+.g-mail-env {
+  position: relative; width: var(--w); height: var(--h);
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 0 0 5px 5px; background: linear-gradient(to left bottom, #17406F, var(--navy-2));
+  box-shadow: 0 10px 18px rgba(20, 62, 135, .28); transition: border-radius .3s ease;
+}
+.g-mail-env::before {
+  content: ""; position: absolute; top: -50%; left: 0; width: 100%; height: 50%;
+  clip-path: polygon(50% 0, 0 100%, 100% 100%); background: #17406F;
+  transform: perspective(1000px) rotateX(0deg) translateY(0);
+  transition: transform .3s ease, background-color .3s ease;
+}
+.g-mail-letter {
+  position: absolute; left: 0; top: calc(var(--h) * -9 / 7); width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center; pointer-events: none;
+  border: 1px solid #CBD5E1; border-radius: 5px; color: var(--navy);
+  background: repeating-linear-gradient(#fff 0 9px, #EEF2F7 9px 10px);
+  font: 600 calc(var(--w) * .33)/1 var(--font-h);
+  transition: top .3s ease, opacity .3s ease;
+}
+.g-mail-icon {
+  position: relative; z-index: 1; width: 36%; height: auto;
+  fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+@media (hover: hover) {
+  .g-mail:hover .g-mail-env { border-radius: 5px; }
+  .g-mail:hover .g-mail-env::before { transform: perspective(1000px) rotateX(-150deg) translateY(-110%); background-color: #2A5A92; }
+  .g-mail:hover .g-mail-letter { top: calc(var(--h) * -2 / 7); opacity: 0; transition-duration: .2s; }
+}
+@media (max-width: 520px) {
+  .g-mail-row { --w: clamp(84px, 27vw, 110px); gap: 12px; margin: 0 0 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-mail-env, .g-mail-env::before, .g-mail-letter { transition: none !important; }
+}
+
+/* ── 3-step section (guides home) ── */
+.g-steps {
+  background: #fff; border: 1px solid #E5E7EB; border-radius: 20px; text-align: center;
+  padding: 64px 48px; margin: 16px auto 56px; box-shadow: 0 12px 32px rgba(6, 19, 38, .05);
+}
+.g-steps-title {
+  font-family: var(--font-h); font-weight: 600; font-size: clamp(28px, 4vw, 38px); line-height: 1.2;
+  color: var(--navy); margin: 0 0 12px; text-wrap: balance;
+}
+.g-steps-sub { font-size: 18px; line-height: 1.6; color: var(--ink-soft); margin: 0 auto 40px; max-width: 560px; text-wrap: balance; }
+.g-steps-grid {
+  list-style: none; padding: 0; margin: 0 0 64px;
+  display: grid; grid-template-columns: repeat(3, 220px); justify-content: center; gap: 40px;
+}
+/* Step cards: corner effect adapted from Uiverse.io by eslam-hany.
+   All text stays visible. Hover expands the corners and swaps the colors. */
+.g-step {
+  position: relative; isolation: isolate; overflow: hidden; min-height: 320px; padding: 72px 22px 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center;
+  background: #fff; border: 1px solid var(--navy-2); border-radius: 15px;
+  /* Crisp edge, soft drop, then a dark blue glow */
+  box-shadow: 0 2px 4px rgba(11, 30, 56, .12), 0 14px 26px -8px rgba(11, 30, 56, .38), 0 4px 30px rgba(20, 62, 135, .28);
+}
+.g-step::before, .g-step::after {
+  content: ""; position: absolute; z-index: -1; width: 20%; height: 20%;
+  background: var(--navy-2); transition: all .5s;
+}
+.g-step::before { top: 0; right: 0; border-radius: 0 15px 0 100%; }
+.g-step::after { bottom: 0; left: 0; border-radius: 0 100% 0 15px; }
+.g-step-num, .g-step h3, .g-step p { transition: color .3s .1s, background-color .3s .1s; }
+.g-step-num {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; margin: 0 0 14px;
+  background: var(--navy-2); color: #fff; font: 600 20px/44px var(--font-h);
+}
+.g-step h3 { font-family: var(--font-b); font-weight: 700; font-size: 20px; line-height: 1.3; color: var(--navy); margin: 0 0 8px; text-wrap: balance; }
+.g-step p { color: var(--ink-soft); font-size: 15px; line-height: 1.5; margin: 0; text-wrap: balance; }
+.g-nowrap { white-space: nowrap; }
+@media (hover: hover) {
+  .g-step:hover::before, .g-step:hover::after { width: 100%; height: 100%; border-radius: 15px; }
+  .g-step:hover .g-step-num { background: #fff; color: var(--navy-2); }
+  .g-step:hover h3, .g-step:hover p { color: #fff; }
+}
+/* The steps button uses the shared gold .g-cta-btn colors, like the hero. The copy button is navy. */
+.s-actions .g-cta-btn { background: var(--navy-2); color: #fff !important; }
+.s-actions .g-cta-btn:hover { background: #17406F; }
+.g-steps-btn {
+  min-width: 340px; max-width: 100%; padding: 16px 36px; text-align: center;
+  font-family: var(--font-b); font-weight: 700; text-transform: none; letter-spacing: 0;
+  box-shadow: 0 1px 3px rgba(11, 30, 56, .14), 0 4px 20px rgba(20, 62, 135, .26);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.g-steps-btn:hover { transform: translateY(-2px); box-shadow: 0 2px 5px rgba(11, 30, 56, .16), 0 8px 26px rgba(20, 62, 135, .34); }
+.g-steps-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.g-list-title { font-family: var(--font-h); font-weight: 600; font-size: 24px; text-align: center; color: var(--navy); margin: 26px 0 2px; }
+
+@media (max-width: 880px) {
+  .g-steps { padding: 48px 28px; }
+  .g-steps-grid { grid-template-columns: minmax(0, 340px); gap: 36px; }
+  .g-step { min-height: 220px; padding: 56px 22px; }
+}
+@media (max-width: 520px) {
+  .g-steps { padding: 36px 16px; margin: 0 auto 40px; }
+  .g-steps-sub { margin-bottom: 28px; }
+  .g-steps-grid { margin-bottom: 48px; }
+  .g-steps-btn { min-width: 0; width: 100%; padding: 16px 12px; }
+}
+@media (max-width: 359px) {
+  .g-steps-btn { font-size: 16px; padding: 16px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-steps-btn, .g-step::before, .g-step::after, .g-step > * { transition: none; }
+  .g-steps-btn:hover { transform: none; }
+}
+
+/* ── Letter Shortcut page ── */
+.s-wrap { max-width: 860px; }
+.s-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 24px; }
+.s-actions button { border: 0; cursor: pointer; }
+.s-actions .s-btn-alt {
+  background: #fff; color: var(--navy); border: 2px solid var(--navy); border-radius: 8px;
+  font: 700 16px var(--font-b); padding: 12px 22px;
+}
+.s-status { flex-basis: 100%; min-height: 1.7em; margin: 0; text-align: center; font-size: 15px; }
+.s-sheet { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 30px; }
+.s-sheet-title { display: none; }
+.s-sheet h2 { font-family: var(--font-h); font-weight: 600; font-size: 24px; color: var(--navy); margin: 28px 0 10px; }
+.s-sheet .s-sheet-title + h2 { margin-top: 0; }
+.s-steps { margin: 0; padding-left: 24px; }
+.s-steps li { margin-bottom: 8px; }
+.s-letter {
+  white-space: pre-wrap; overflow-wrap: anywhere; background: #FFF8EA;
+  border-left: 4px solid var(--gold); padding: 20px; font-size: 16px; line-height: 1.6;
+}
+.s-bureaus { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; font-size: 15px; }
+.s-small, .s-sources { font-size: 14px; color: var(--ink-soft); }
+.s-small { margin: 0; }
+
+@media (max-width: 520px) {
+  .s-sheet { padding: 22px 16px; }
+}
+
+@media print {
+  @page { size: letter; margin: 0.5in; }
+  body { background: #fff; font-size: 10pt; line-height: 1.35; }
+  .g-header, .g-hero, .g-cta, .g-footer, .s-actions, .s-sources { display: none; }
+  .g-list, .g-wrap, .s-sheet { padding: 0; margin: 0; border: 0; max-width: none; }
+  .s-sheet-title { display: block; font: 600 17pt var(--font-h); margin: 0 0 8pt; }
+  .s-sheet h2 { font-size: 12pt; margin: 8pt 0 3pt; }
+  .s-steps li { margin-bottom: 2pt; }
+  .s-letter { font-size: 9.5pt; line-height: 1.35; padding: 8pt 12pt; }
+  .s-bureaus { grid-template-columns: repeat(3, 1fr); font-size: 9pt; margin-bottom: 6pt; }
+  .s-small { font-size: 8pt; }
+}
+
+/* ── Footer ── */
+.g-footer { background: #000; color: #D1D5DB; padding: 36px 0 48px; font-size: 12.5px; line-height: 1.65; }
+.g-footer p { margin: 0 0 12px; }
+.g-footer strong { color: #fff; }
+.g-footer a { color: #E5E7EB; }
+.g-footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 16px; font-size: 14px; }
